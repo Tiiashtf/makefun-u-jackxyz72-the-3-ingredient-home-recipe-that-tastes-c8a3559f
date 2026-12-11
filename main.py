@@ -11,7 +11,7 @@ import os
 
 RECIPE = (
     "Spaghetti cacio e pepe: spaghetti, Pecorino Romano, black pepper "
-    "\u2014 toss off the heat with starchy pasta water until the cheese "
+    "— toss off the heat with starchy pasta water until the cheese "
     "turns to silk. Tastes like Rome."
 )
 
@@ -20,6 +20,8 @@ OUTPUT_PATH = "/output/entry.txt"
 
 def main() -> None:
     line = RECIPE.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("recipe must be a single line, no line breaks")
     if not 1 <= len(line) <= 160:
         raise ValueError(f"line is {len(line)} chars, must be 1-160")
     # Create the output directory if needed; never delete it, the
